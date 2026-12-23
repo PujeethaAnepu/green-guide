@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Green Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f0fdf4;
+            color: #374151;
+        }
+        .header {
+            background-color: #166534;
+            color: white;
+            padding: 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .header h6 {
+            font-size: 1rem;
+            font-weight: normal;
+        }
+        .nav-menu {
+            background: #15803d;
+            padding: 10px;
+        }
+        .nav-links {
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+        .nav-links li {
+            margin: 0 15px;
+            position: relative;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 1.2rem;
+            padding: 10px 15px;
+            display: inline-block;
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+        .nav-links a:hover {
+            background-color: #16a34a;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #fff;
+            list-style: none;
+            padding: 5px 0;
+            margin: 0;
+            min-width: 200px;
+            border-radius: 6px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            text-align: left;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu li a {
+            padding: 12px 20px;
+            color: #222;
+            display: block;
+            font-size: 1rem;
+            border-left: 4px solid transparent;
+        }
+        .dropdown-menu li a:hover {
+            background-color: #C0F899;
+            color: #16a34a;
+            border-left-color: #16a34a;
+        }
+        .dropdown-menu li:not(:last-child) a {
+            border-bottom: 1px solid #eee;
+        }
+        .content {
+            display: flex;
+            gap: 30px;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .card {
+            flex: 1;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .card h2 {
+            color: #166534;
+            margin-bottom: 16px;
+            font-size: 1.5rem;
+        }
+        .info-item {
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+        .info-item strong {
+            color: #166534;
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #166534;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #16a34a;
+        }
+        .btn {
+            background-color: #16a34a;
+            color: #ffffff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #15803d;
+        }
+        .status-msg {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 5px;
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <span style="color: #a5d6a7;">🌱 Green Guide</span><br>
+        <h6>Know your Carbon Footprint</h6>
+    </div>
+
+    <div class="nav-menu">
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Features</a>
+                <ul class="dropdown-menu">
+                    <li><a href="calculator.php">Carbon Calculator</a></li>
+                    <li><a href="suggestions.php">Recommendations</a></li>
+                    <li><a href="dashboard.php">Analysis</a></li>
+                </ul>
+            </li>
+            <li><a href="ContactUs.html">Contact Us</a></li>
+            <li><a href="signup.php">SignUp</a></li>
+            <li><a href="login.php" target="_blank">Login</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <div class="card">
+            <h2>Get in Touch</h2>
+            <div class="info-item">
+                <strong>Department</strong>
+                Department of Computer Science and Engineering<br>
+                Bhoj Reddy Engineering College for Women
+            </div>
+            <div class="info-item">
+                <strong>Address</strong>
+                Vinaynagar, IS Sadan Crossroads,<br>
+                Hyderabad – 500 059, Telangana
+            </div>
+            <div class="info-item">
+                <strong>Phone</strong>
+                +91-40-2453 7282
+            </div>
+            <div class="info-item">
+                <strong>Email</strong>
+                principal@brecw.ac.in
+            </div>
+            <div class="info-item">
+                <strong>Website</strong>
+                <a href="https://www.brecw.ac.in" target="_blank" rel="noopener" style="color: #15803d;">www.brecw.ac.in</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Send a Message</h2>
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="cname">Name</label>
+                    <input type="text" id="cname" name="name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="cemail">Email</label>
+                    <input type="email" id="cemail" name="email" placeholder="Your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="cmessage">Message</label>
+                    <textarea id="cmessage" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+                <div class="status-msg" id="status-msg">Thank you for reaching out! Your message has been noted.</div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            document.getElementById('status-msg').style.display = 'block';
+            this.reset();
+        });
+    </script>
+</body>
+</html>

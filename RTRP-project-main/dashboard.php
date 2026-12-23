@@ -1,7 +1,9 @@
 <?php
 	session_start();
-	if(!isset($_SESSION['login']) || $_SESSION['login']==0)
+	if(!isset($_SESSION['login']) || $_SESSION['login']==0) {
 		header("Location: login.php");
+		exit();
+	}
 	$uid = $_SESSION['uid'];
 	require_once("db_connect.php");
 	// Fetch user data with direct emission columns
@@ -14,7 +16,9 @@
 	$waste = [];
 	$diet = [];
 	$total_emissions = [];
+	$hasData = false;
 	if ($result && mysql_num_rows($result) > 0) {
+		$hasData = true;
 		while ($row = mysql_fetch_assoc($result)) {
 			$dates[] = $row['date'];
 			$transport[] = round((float)$row['te'], 2);
@@ -23,11 +27,9 @@
 			$diet[] = round((float)$row['de'], 2);
 			$total_emissions[] = round((float)$row['fe'], 2);
 		}
-	} else {
-		echo "No data found for user.";
 	}
 	// summary stats same as before, optionally based on total_emissions
-	$current = end($total_emissions);
+	$current = !empty($total_emissions) ? end($total_emissions) : 0;
 	$average = array_sum($total_emissions) / max(count($total_emissions), 1);
 	$first = $total_emissions[0] ?? 0;
 	$reduction = $first > 0 ? round((($first - $current) / $first) * 100, 2) : 0;
@@ -277,32 +279,39 @@
                <button class="tab active" onClick="location.href='dashboard.php';">Dashboard</button>&nbsp;&nbsp;
 			   <button class="tab" onClick="location.href='logout.php';">Signout</button>
 			</div>
+            <?php if (!$hasData): ?>
+                <div class="results" style="margin-top: 0; text-align: center;">
+                    <p>No data available. Please calculate your carbon footprint first to view your dashboard.</p>
+                </div>
+            <?php else: ?>
             <div class="card">
-			<canvas id="carbonChart"></canvas>
-		</div>
+				<canvas id="carbonChart"></canvas>
+			</div>
 
-		<div class="stats-container">
-			<div class="stat">
-				<h2>Current Footprint</h2>
-			   <font face="arial" size="5"> <?= number_format($current, 2) ?> kg CO2e per month</font>
+			<div class="stats-container">
+				<div class="stat">
+					<h2>Current Footprint</h2>
+				   <font face="arial" size="5"> <?= number_format($current, 2) ?> kg CO2e per month</font>
+				</div>
+				<div class="stat">
+					<h2>Average Footprint</h2>
+					 <font face="arial" size="5"> <?= number_format($average, 2) ?> kg CO2e per month</font>
+				</div>
+				<div class="stat">
+					<h2>Reduction</h2>
+					 <font face="arial" size="5"> <?= $reduction ?>%
+					<p>from your first calculation</p></font>
+				</div>
+				<div class="stat">
+					<h2>Status</h2>
+					<p>🌍  <font face="arial" size="5"> <?= $status ?></font></p>
+				</div>
 			</div>
-			<div class="stat">
-				<h2>Average Footprint</h2>
-				 <font face="arial" size="5"> <?= number_format($average, 2) ?> kg CO2e per month</font>
-			</div>
-			<div class="stat">
-				<h2>Reduction</h2>
-				 <font face="arial" size="5"> <?= $reduction ?>%
-				<p>from your first calculation</p></font>
-			</div>
-			<div class="stat">
-				<h2>Status</h2>
-				<p>🌍  <font face="arial" size="5"> <?= $status ?></font></p>
-			</div>
-		</div>
+            <?php endif; ?>
             
 		</div>
     </div>
+	<?php if ($hasData): ?>
 	<script>
 		Chart.register(ChartDataLabels);
 		const ctx = document.getElementById('carbonChart').getContext('2d');
@@ -391,5 +400,6 @@
 			plugins: [ChartDataLabels]
 		});
 	</script>
+	<?php endif; ?>
 </body>
 </html>
